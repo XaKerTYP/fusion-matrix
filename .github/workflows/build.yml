@@ -46,7 +46,7 @@ jobs:
               return m.group(1).strip() if m else default
 
           def set_prop(k, v):
-              nonlocal text
+              global text
               if re.search(rf"^{k}=.*$", text, re.M):
                   text = re.sub(rf"^{k}=.*$", f"{k}={v}", text, flags=re.M)
               else:
