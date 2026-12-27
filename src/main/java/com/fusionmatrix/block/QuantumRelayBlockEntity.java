@@ -65,10 +65,9 @@ public class QuantumRelayBlockEntity extends BlockEntity implements QuantumChann
     public void cycleChannel(Player player) {
         channel = (channel % QuantumNetworkState.MAX_CHANNELS) + 1;
         setChanged();
-        player.displayClientMessage(
+        player.sendSystemMessage(
                 Component.literal("◈ Квантовый Узел переключён на Канал #" + channel)
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
-                false
+                        .withStyle(ChatFormatting.LIGHT_PURPLE)
         );
     }
 
@@ -78,12 +77,11 @@ public class QuantumRelayBlockEntity extends BlockEntity implements QuantumChann
         long stored = network.getEnergy(channel);
         long cap = network.getCapacity(channel);
         double pct = cap > 0L ? (stored * 100.0 / cap) : 0.0;
-        player.displayClientMessage(
+        player.sendSystemMessage(
                 Component.literal(String.format(
                         "◈ Квантовый Узел [Канал #%d] | %s / %s (%.2f%%) | Лимит: %s/t",
                         channel, EnergyFormat.format(stored), EnergyFormat.format(cap), pct, EnergyFormat.format(RELAY_IO_RATE)
-                )).withStyle(ChatFormatting.LIGHT_PURPLE),
-                false
+                )).withStyle(ChatFormatting.LIGHT_PURPLE)
         );
     }
 

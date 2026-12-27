@@ -84,28 +84,25 @@ public class MatrixPortBlockEntity extends BlockEntity implements QuantumChannel
     public void cycleOutputMode(Player player) {
         outputEnabled = !outputEnabled;
         setChanged();
-        player.displayClientMessage(
+        player.sendSystemMessage(
                 Component.literal("⚡ Порт Матрицы: " + (outputEnabled ? "Вход + Выход" : "Только Вход"))
-                        .withStyle(ChatFormatting.GOLD),
-                false
+                        .withStyle(ChatFormatting.GOLD)
         );
     }
 
     public void reportStatus(Player player) {
         MatrixControllerBlockEntity ctrl = getController();
         if (ctrl == null) {
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.literal("⚠ Порт не привязан к Контроллеру (поставь вплотную к Контроллеру или кольцу и кликни по Контроллеру).")
-                            .withStyle(ChatFormatting.YELLOW),
-                    false
+                            .withStyle(ChatFormatting.YELLOW)
             );
         } else {
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.literal("✦ Порт привязан к Контроллеру [" + controllerPos.toShortString() + "] | "
                             + EnergyFormat.format(ctrl.getStoredEnergy()) + " / " + EnergyFormat.format(ctrl.getEffectiveCapacity())
                             + " | I/O: " + EnergyFormat.format(ctrl.getMaxIoRate()) + "/t")
-                            .withStyle(ChatFormatting.AQUA),
-                    false
+                            .withStyle(ChatFormatting.AQUA)
             );
         }
     }

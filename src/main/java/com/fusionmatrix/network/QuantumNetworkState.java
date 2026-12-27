@@ -1,5 +1,6 @@
 package com.fusionmatrix.network;
 
+import com.fusionmatrix.FusionMatrixMod;
 import com.fusionmatrix.util.EnergyFormat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -33,7 +34,7 @@ public class QuantumNetworkState extends SavedData {
     );
 
     public static final SavedDataType<QuantumNetworkState> TYPE = new SavedDataType<>(
-            "fusionmatrix_quantum_network",
+            FusionMatrixMod.id("quantum_network"),
             QuantumNetworkState::new,
             CODEC,
             null
@@ -67,7 +68,6 @@ public class QuantumNetworkState extends SavedData {
     }
 
     public void updateControllerCapacity(int channel, BlockPos pos, long capacity) {
-        // Remove old registration if controller switched channel
         long key = pos.asLong();
         for (Map.Entry<Integer, Map<Long, Long>> entry : controllerCapacities.entrySet()) {
             if (entry.getKey() != channel) {

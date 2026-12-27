@@ -218,9 +218,8 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
 
         int nextLayer = activeLayers + 1;
         if (nextLayer > MatrixGeometry.MAX_LAYERS) {
-            player.displayClientMessage(
-                    Component.literal("✦ Матрица уже достигла максимума (50 слоёв)!").withStyle(ChatFormatting.GOLD),
-                    false
+            player.sendSystemMessage(
+                    Component.literal("✦ Матрица уже достигла максимума (50 слоёв)!").withStyle(ChatFormatting.GOLD)
             );
             return;
         }
@@ -249,7 +248,6 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
             serverLevel.setBlock(target, blockToPlace.defaultBlockState(), Block.UPDATE_ALL);
             placed++;
 
-            // Lightweight particle accent on every ~4th block so FPS stays high
             if (placed % 4 == 0) {
                 serverLevel.sendParticles(
                         ParticleTypes.ELECTRIC_SPARK,
@@ -263,19 +261,17 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
 
         if (placed > 0) {
             serverLevel.playSound(null, worldPosition, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.9f, 1.1f + (activeLayers * 0.015f));
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.literal("✦ Слой #" + nextLayer + " достроен (+" + placed + " блоков) | Всего слоёв: "
                             + activeLayers + "/50 | Ёмкость: " + EnergyFormat.format(calculatedCapacity)
                             + " | I/O: " + EnergyFormat.format(maxIoRate) + "/t")
-                            .withStyle(ChatFormatting.AQUA),
-                    false
+                            .withStyle(ChatFormatting.AQUA)
             );
         } else {
-            player.displayClientMessage(
+            player.sendSystemMessage(
                     Component.literal("⚠ Не удалось поставить блоки слоя #" + nextLayer
                             + " (не хватает блоков в инвентаре или место занято).")
-                            .withStyle(ChatFormatting.YELLOW),
-                    false
+                            .withStyle(ChatFormatting.YELLOW)
             );
         }
     }
@@ -300,7 +296,6 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
         channel = (channel + 1) % (QuantumNetworkState.MAX_CHANNELS + 1);
         if (channel > 0) {
             state.updateControllerCapacity(channel, worldPosition, calculatedCapacity);
-            // Transfer any local energy into the newly selected channel
             if (localEnergy > 0L) {
                 long moved = state.insert(channel, localEnergy, false);
                 localEnergy -= moved;
@@ -311,9 +306,8 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
         String label = (channel == 0)
                 ? "Локальный режим (без межпространственной сети)"
                 : "Межпространственный канал #" + channel + " (общий с Квантовыми Узлами)";
-        player.displayClientMessage(
-                Component.literal("◈ Канал Матрицы: " + label).withStyle(ChatFormatting.LIGHT_PURPLE),
-                false
+        player.sendSystemMessage(
+                Component.literal("◈ Канал Матрицы: " + label).withStyle(ChatFormatting.LIGHT_PURPLE)
         );
     }
 
@@ -325,9 +319,8 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
             case 2 -> "ТОЛЬКО ВЫХОД (раздача в сеть)";
             default -> "АВТО (Вход + Выход)";
         };
-        player.displayClientMessage(
-                Component.literal("⚡ Режим Контроллера: " + modeName).withStyle(ChatFormatting.GOLD),
-                false
+        player.sendSystemMessage(
+                Component.literal("⚡ Режим Контроллера: " + modeName).withStyle(ChatFormatting.GOLD)
         );
     }
 
@@ -346,20 +339,20 @@ public class MatrixControllerBlockEntity extends BlockEntity implements QuantumC
             default -> "Авто (Вход/Выход)";
         };
 
-        player.displayClientMessage(Component.literal("══════ ◈ КВАНТОВАЯ МАТРИЦА ◈ ══════").withStyle(ChatFormatting.DARK_AQUA), false);
-        player.displayClientMessage(Component.literal(
+        player.sendSystemMessage(Component.literal("══════ ◈ КВАНТОВАЯ МАТРИЦА ◈ ══════").withStyle(ChatFormatting.DARK_AQUA));
+        player.sendSystemMessage(Component.literal(
                 String.format("Заряд: %s / %s (%.2f%%)", EnergyFormat.format(stored), EnergyFormat.format(cap), pct)
-        ).withStyle(ChatFormatting.AQUA), false);
-        player.displayClientMessage(Component.literal(
+        ).withStyle(ChatFormatting.AQUA));
+        player.sendSystemMessage(Component.literal(
                 "Поток: " + deltaText + " | Макс. I/O: " + EnergyFormat.format(maxIoRate) + "/t на грань"
-        ).withStyle(ChatFormatting.GREEN), false);
-        player.displayClientMessage(Component.literal(
+        ).withStyle(ChatFormatting.GREEN));
+        player.sendSystemMessage(Component.literal(
                 "Слои: " + activeLayers + "/50 (Катушек: " + coilCount + ", Ядер ×10: " + coreCount
                         + ", Резонанс: ×" + String.format(java.util.Locale.ROOT, "%.2f", 1.0 + 0.15 * activeLayers) + ")"
-        ).withStyle(ChatFormatting.WHITE), false);
-        player.displayClientMessage(Component.literal(
+        ).withStyle(ChatFormatting.WHITE));
+        player.sendSystemMessage(Component.literal(
                 "Сеть: " + chText + " | Режим: " + modeText
-        ).withStyle(ChatFormatting.LIGHT_PURPLE), false);
+        ).withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     @Override

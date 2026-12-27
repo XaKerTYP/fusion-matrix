@@ -1,6 +1,5 @@
 package com.fusionmatrix.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -15,15 +14,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class QuantumRelayBlock extends BaseEntityBlock {
-    public static final MapCodec<QuantumRelayBlock> CODEC = simpleCodec(QuantumRelayBlock::new);
-
     public QuantumRelayBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
