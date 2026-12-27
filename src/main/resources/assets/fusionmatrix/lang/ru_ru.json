@@ -1,0 +1,13 @@
+{
+  "itemGroup.fusionmatrix.main": "Квантовая Энергоматрица",
+  "block.fusionmatrix.matrix_controller": "Контроллер Квантовой Матрицы",
+  "block.fusionmatrix.matrix_coil": "Энергокатушка Матрицы",
+  "block.fusionmatrix.quantum_core": "Квантовое Ядро Матрицы (×10)",
+  "block.fusionmatrix.matrix_port": "Высоковольтный Порт Матрицы",
+  "block.fusionmatrix.quantum_relay": "Квантовый Узел (Гипер-IDSU)",
+  "tooltip.fusionmatrix.matrix_controller": "Многоблочное послойное хранилище до 4.6 E EU. ПКМ с катушкой/ядром — автопостройка слоя; Shift+ПКМ — канал сети.",
+  "tooltip.fusionmatrix.matrix_coil": "Слой Матрицы (+25 G EU + бонус резонанса). Кликните ПКМ по Контроллеру для автопостройки кольца.",
+  "tooltip.fusionmatrix.quantum_core": "Сверхплотное ядро слоя (+250 G EU, ×10 мощнее катушки). Кликните ПКМ по Контроллеру для автопостройки.",
+  "tooltip.fusionmatrix.matrix_port": "Дополнительный вход/выход Матрицы (до 600 M EU/тик). Ставится вплотную к Контроллеру или кольцу.",
+  "tooltip.fusionmatrix.quantum_relay": "Межпространственная передача энергии между мирами (до 100 M EU/тик на грань). Shift+ПКМ — выбор канала."
+}

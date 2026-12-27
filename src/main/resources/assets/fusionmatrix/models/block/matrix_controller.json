@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "fusionmatrix:block/matrix_controller_top",
+    "bottom": "fusionmatrix:block/matrix_controller_top",
+    "front": "fusionmatrix:block/matrix_controller_front",
+    "side": "fusionmatrix:block/matrix_controller_side"
+  }
+}

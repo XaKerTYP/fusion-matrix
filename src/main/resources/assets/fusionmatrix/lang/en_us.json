@@ -1,0 +1,13 @@
+{
+  "itemGroup.fusionmatrix.main": "Fusion Quantum Matrix",
+  "block.fusionmatrix.matrix_controller": "Quantum Matrix Controller",
+  "block.fusionmatrix.matrix_coil": "Matrix Energy Coil",
+  "block.fusionmatrix.quantum_core": "Matrix Quantum Core (10x)",
+  "block.fusionmatrix.matrix_port": "Matrix High-Voltage Port",
+  "block.fusionmatrix.quantum_relay": "Quantum Relay (Hyper-IDSU)",
+  "tooltip.fusionmatrix.matrix_controller": "Layered multiblock storage up to 4.6 E EU. Right-click with Coil/Core to auto-build layer; Shift+Right-click to switch channel.",
+  "tooltip.fusionmatrix.matrix_coil": "Matrix layer block (+25 G EU + resonance bonus). Right-click Controller to auto-build next ring.",
+  "tooltip.fusionmatrix.quantum_core": "Ultra-dense core block (+250 G EU, 10x coil capacity). Right-click Controller to auto-build next ring.",
+  "tooltip.fusionmatrix.matrix_port": "Extra high-speed I/O terminal (up to 600 M EU/t). Place touching the Matrix structure.",
+  "tooltip.fusionmatrix.quantum_relay": "Interdimensional wireless energy node (up to 100 M EU/t per face). Shift+Right-click to change channel."
+}

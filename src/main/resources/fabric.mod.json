@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "fusionmatrix",
+  "version": "${version}",
+  "name": "Fusion Quantum Matrix",
+  "description": "Layered multiblock Exa-scale energy matrix & hyper-speed interdimensional relays designed to pair with TechReborn's Fusion Reactor.",
+  "authors": [
+    "FusionMatrix"
+  ],
+  "license": "MIT",
+  "icon": "assets/fusionmatrix/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.fusionmatrix.FusionMatrixMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "techreborn": ">=6.0.0"
+  }
+}

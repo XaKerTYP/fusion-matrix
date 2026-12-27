@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fusionmatrix:block/matrix_controller"
+    },
+    "facing=east": {
+      "model": "fusionmatrix:block/matrix_controller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fusionmatrix:block/matrix_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fusionmatrix:block/matrix_controller",
+      "y": 270
+    }
+  }
+}
